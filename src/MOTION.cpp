@@ -8,6 +8,8 @@ MOTION::MOTION() {
 
 };
 void MOTION::MOTIONInit() {
+    analogWriteResolution(16);
+
     pinMode(14, OUTPUT);  // up
     digitalWrite(14, LOW);
     pinMode(12, OUTPUT);  // down
@@ -19,26 +21,38 @@ void MOTION::MOTIONInit() {
 void MOTION::up() {
     digitalWrite(12, LOW);
     digitalWrite(14, HIGH);
-    Serial.print("Up\n");
-    delay(200);
-    digitalWrite(14, LOW);
 };
 void MOTION::right() {
     myServo.write(135);
-    delay(100);
-    myServo.write(90);  // Turn servo to the right
-    Serial.print("Right\n");
 };
 void MOTION::left() {
     myServo.write(45);
-    delay(100);
-    myServo.write(90);
-    Serial.print("Left\n");
 };
 void MOTION::down() {
     digitalWrite(14, LOW);
     digitalWrite(12, HIGH);
-    Serial.print("Down\n");
-    delay(200);
-    digitalWrite(12, LOW);
 };
+void MOTION::stopTurn() {
+    myServo.write(90);  // Turn servo to the right
+}
+void MOTION::stopMove() {
+    digitalWrite(12, LOW);
+    digitalWrite(14, LOW);
+}
+void MOTION::Move(int x, int y) {
+    if (y < -3) {
+        down();
+    } else if (y > 3) {
+        up();
+    } else {
+        stopMove();
+    }
+
+    if (x < -3) {
+        left();
+    } else if (x > 3) {
+        right();
+    } else {
+        stopTurn();
+    }
+}

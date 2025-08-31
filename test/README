@@ -1,0 +1,6 @@
+outputs 
+    d2 switch ;issues servo code
+    d5 up motor
+    d6 down motor
+    d8 turn ; issues servo code 
+

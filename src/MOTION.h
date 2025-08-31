@@ -12,6 +12,8 @@ class MOTION {
     void right();
     void left();
     void down();
-    void sw(bool valSwitch);
+    void stopMove();
+    void stopTurn();
+    void Move(int x, int y);
 };
 #endif
